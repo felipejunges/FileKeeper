@@ -4,136 +4,146 @@
              x:Class="FileKeeper.App.Views.SnapshotsView"
              x:DataType="vm:SnapshotsViewModel">
 
-    <UserControl.Styles>
-        <Style Selector="TextBlock.added">
-            <Setter Property="Foreground" Value="#2E9E4F"/>
-        </Style>
-        <Style Selector="TextBlock.modified">
-            <Setter Property="Foreground" Value="#C98A12"/>
-        </Style>
-        <Style Selector="TextBlock.removed">
-            <Setter Property="Foreground" Value="#D64545"/>
-        </Style>
-        <Style Selector="Border.badge">
-            <Setter Property="Background" Value="{DynamicResource SystemAccentColor}"/>
-            <Setter Property="CornerRadius" Value="4"/>
-            <Setter Property="Padding" Value="6,1"/>
-        </Style>
-    </UserControl.Styles>
-
-    <Grid ColumnDefinitions="340,6,*" Margin="0,8,0,0">
+    <Grid ColumnDefinitions="340,12,*" Margin="0,12,0,12">
         <!-- Snapshot list -->
-        <DockPanel>
-            <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,8">
-                <Button Content="Delete latest" Command="{Binding DeleteLatestCommand}"
-                        IsEnabled="{Binding !Main.IsBusy}"
-                        ToolTip.Tip="Delete the most recent snapshot"/>
-                <Button Content="Restore…" Command="{Binding RestoreSelectedCommand}"
-                        IsEnabled="{Binding !Main.IsBusy}"
-                        ToolTip.Tip="Restore every file of the selected snapshot into a folder"/>
-                <Button Content="Check integrity" Command="{Binding VerifyCommand}"
-                        IsEnabled="{Binding !Main.IsBusy}"
-                        ToolTip.Tip="Read every stored file and check it against its recorded checksum"/>
-                <Button Content="Refresh" Command="{Binding Main.ReloadCommand}"/>
-            </WrapPanel>
+        <Border Classes="card">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8" Margin="10">
+                    <Button Content="Check integrity" Command="{Binding VerifyCommand}"
+                            IsEnabled="{Binding !Main.IsBusy}"
+                            ToolTip.Tip="Read every stored file and check it against its recorded checksum"/>
+                    <Button Grid.Column="1" Content="Delete latest" Command="{Binding DeleteLatestCommand}"
+                            IsEnabled="{Binding !Main.IsBusy}"
+                            ToolTip.Tip="Delete the most recent snapshot"/>
+                    <Button Grid.Column="3" Classes="subtle" Padding="8" Command="{Binding Main.ReloadCommand}"
+                            ToolTip.Tip="Refresh" AutomationProperties.Name="Refresh">
+                        <PathIcon Data="{StaticResource RefreshIcon}" Width="16" Height="16"
+                                  Foreground="{DynamicResource FkMutedBrush}"/>
+                    </Button>
+                </Grid>
 
-            <Panel>
-                <TextBlock Text="No snapshots yet. Configure the settings and click “Back up now”."
-                           TextWrapping="Wrap" Opacity="0.65" Margin="8"
-                           IsVisible="{Binding !HasSnapshots}"/>
-                <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}">
+                <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" Padding="6,0,6,6">
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="vm:SnapshotItemViewModel">
-                            <StackPanel Spacing="3" Margin="0,4">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                            <StackPanel Spacing="6" Margin="0,2">
+                                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="8">
                                     <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
-                                    <Border Classes="badge" IsVisible="{Binding IsLatest}">
+                                    <Border Grid.Column="1" Classes="badge latest" IsVisible="{Binding IsLatest}">
                                         <TextBlock Text="latest" FontSize="11" Foreground="White"/>
                                     </Border>
-                                </StackPanel>
-                                <TextBlock Text="{Binding CreatedText}" Opacity="0.7" FontSize="12"/>
-                                <StackPanel Orientation="Horizontal" Spacing="10">
-                                    <TextBlock Classes="added" Text="{Binding AddedCount, StringFormat='+{0}'}"/>
-                                    <TextBlock Classes="modified" Text="{Binding ModifiedCount, StringFormat='~{0}'}"/>
-                                    <TextBlock Classes="removed" Text="{Binding RemovedCount, StringFormat='−{0}'}"/>
-                                    <TextBlock Opacity="0.7"
-                                               Text="{Binding FileCount, StringFormat='· {0} files'}"/>
-                                </StackPanel>
-                                <TextBlock Text="{Binding MergedText}" IsVisible="{Binding HasMerged}"
-                                           FontSize="12" FontStyle="Italic" Opacity="0.7" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Column="2" Classes="muted" Text="{Binding CreatedText}" FontSize="12"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <Border Classes="badge added">
+                                            <TextBlock Classes="added" Text="{Binding AddedCount, StringFormat='+{0}'}"/>
+                                        </Border>
+                                        <Border Classes="badge modified">
+                                            <TextBlock Classes="modified" Text="{Binding ModifiedCount, StringFormat='~{0}'}"/>
+                                        </Border>
+                                        <Border Classes="badge removed">
+                                            <TextBlock Classes="removed" Text="{Binding RemovedCount, StringFormat='−{0}'}"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Classes="muted" FontSize="12" VerticalAlignment="Center"
+                                               Text="{Binding FileCount, StringFormat='{}{0} files'}"/>
+                                </Grid>
+                                <TextBlock Classes="muted" Text="{Binding MergedText}" IsVisible="{Binding HasMerged}"
+                                           FontSize="12" FontStyle="Italic" TextWrapping="Wrap"/>
                             </StackPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-            </Panel>
-        </DockPanel>
+            </DockPanel>
+        </Border>
 
         <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="Transparent"/>
 
-        <!-- Selected snapshot -->
-        <DockPanel Grid.Column="2" IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNotNull}}">
-            <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="8,0,0,8">
-                <TextBlock Text="{Binding Selected.Title}" FontSize="18" FontWeight="SemiBold"/>
-                <WrapPanel>
-                    <TextBlock Text="{Binding Selected.CreatedText}" Margin="0,0,16,0"/>
-                    <TextBlock Margin="0,0,16,0">
-                        <Run Text="{Binding Selected.FileCount}"/>
-                        <Run Text=" files ·"/>
-                        <Run Text="{Binding Selected.TotalSizeText}"/>
-                    </TextBlock>
-                    <TextBlock Opacity="0.75">
-                        <Run Text="Stored in this snapshot:"/>
-                        <Run Text="{Binding Selected.StoredCount}"/>
-                        <Run Text=" files ·"/>
-                        <Run Text="{Binding Selected.StoredSizeText}"/>
-                    </TextBlock>
-                </WrapPanel>
-                <StackPanel Orientation="Horizontal" Spacing="16">
-                    <CheckBox IsChecked="{Binding ShowAdded}">
-                        <TextBlock Classes="added" Text="{Binding Selected.AddedCount, StringFormat='Added ({0})'}"/>
-                    </CheckBox>
-                    <CheckBox IsChecked="{Binding ShowModified}">
-                        <TextBlock Classes="modified"
-                                   Text="{Binding Selected.ModifiedCount, StringFormat='Modified ({0})'}"/>
-                    </CheckBox>
-                    <CheckBox IsChecked="{Binding ShowRemoved}">
-                        <TextBlock Classes="removed"
-                                   Text="{Binding Selected.RemovedCount, StringFormat='Removed ({0})'}"/>
-                    </CheckBox>
-                </StackPanel>
+        <!-- No snapshot yet -->
+        <Border Grid.Column="2" Classes="card" IsVisible="{Binding !HasSnapshots}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" Margin="24">
+                <Image Source="/Assets/appicon/filekeeper_edited.png" Width="88" Height="88" Margin="0,0,0,8"
+                       RenderOptions.BitmapInterpolationMode="HighQuality"/>
+                <TextBlock Classes="title" Text="No snapshots yet" HorizontalAlignment="Center"/>
+                <TextBlock Classes="hint" Text="Configure the settings and click “Back up now”."
+                           TextAlignment="Center"/>
             </StackPanel>
+        </Border>
 
-            <Panel Margin="8,0,0,8">
-                <TextBlock Text="No file was added, modified or removed in this snapshot (or all kinds are hidden)."
-                           Opacity="0.65" Margin="8" IsVisible="{Binding !Changes.Count}"/>
-                <DataGrid ItemsSource="{Binding Changes}" IsReadOnly="True" CanUserSortColumns="True"
-                          GridLinesVisibility="Horizontal" IsVisible="{Binding Changes.Count}">
-                    <DataGrid.Columns>
-                        <DataGridTemplateColumn Header="" Width="36" SortMemberPath="KindText">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate x:DataType="vm:ChangeRowViewModel">
-                                    <TextBlock Text="{Binding Symbol}" Foreground="{Binding KindBrush}"
-                                               FontWeight="Bold" HorizontalAlignment="Center"
-                                               VerticalAlignment="Center" ToolTip.Tip="{Binding KindText}"/>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                        <DataGridTemplateColumn Header="Path" Width="*" SortMemberPath="DisplayPath">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate x:DataType="vm:ChangeRowViewModel">
-                                    <TextBlock Text="{Binding DisplayPath}" ToolTip.Tip="{Binding Path}"
-                                               VerticalAlignment="Center" Margin="12,0"
-                                               TextTrimming="CharacterEllipsis"/>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="Size" Binding="{Binding SizeText}" Width="Auto"
-                                            x:DataType="vm:ChangeRowViewModel"/>
-                        <DataGridTextColumn Header="Last modified" Binding="{Binding ModifiedText}" Width="Auto"
-                                            x:DataType="vm:ChangeRowViewModel"/>
-                    </DataGrid.Columns>
-                </DataGrid>
-            </Panel>
-        </DockPanel>
+        <!-- Selected snapshot -->
+        <Border Grid.Column="2" Classes="card"
+                IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Spacing="12" Margin="16,14,16,10">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Classes="title" Text="{Binding Selected.Title}"/>
+                            <WrapPanel ItemSpacing="16">
+                                <TextBlock Classes="muted" FontSize="13" Text="{Binding Selected.CreatedText}"/>
+                                <TextBlock Classes="muted" FontSize="13"><Run Text="{Binding Selected.FileCount}"/><Run Text=" files · "/><Run Text="{Binding Selected.TotalSizeText}"/></TextBlock>
+                                <TextBlock Classes="muted" FontSize="13"><Run Text="Stored in this snapshot: "/><Run Text="{Binding Selected.StoredCount}"/><Run Text=" files · "/><Run Text="{Binding Selected.StoredSizeText}"/></TextBlock>
+                            </WrapPanel>
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Restore…" Command="{Binding RestoreSelectedCommand}"
+                                IsEnabled="{Binding !Main.IsBusy}" VerticalAlignment="Top"
+                                ToolTip.Tip="Restore every file of the selected snapshot into a folder"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ToggleButton Classes="chip added" IsChecked="{Binding ShowAdded}"
+                                      ToolTip.Tip="Show or hide added files">
+                            <TextBlock Text="{Binding Selected.AddedCount, StringFormat='Added ({0})'}"/>
+                        </ToggleButton>
+                        <ToggleButton Classes="chip modified" IsChecked="{Binding ShowModified}"
+                                      ToolTip.Tip="Show or hide modified files">
+                            <TextBlock Text="{Binding Selected.ModifiedCount, StringFormat='Modified ({0})'}"/>
+                        </ToggleButton>
+                        <ToggleButton Classes="chip removed" IsChecked="{Binding ShowRemoved}"
+                                      ToolTip.Tip="Show or hide removed files">
+                            <TextBlock Text="{Binding Selected.RemovedCount, StringFormat='Removed ({0})'}"/>
+                        </ToggleButton>
+                    </StackPanel>
+                </StackPanel>
+
+                <Panel>
+                    <TextBlock Classes="hint" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Text="No file was added, modified or removed in this snapshot (or all kinds are hidden)."
+                               IsVisible="{Binding !Changes.Count}"/>
+                    <DataGrid ItemsSource="{Binding Changes}" IsReadOnly="True" CanUserSortColumns="True"
+                              IsVisible="{Binding Changes.Count}">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="" Width="48" SortMemberPath="KindText">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="vm:ChangeRowViewModel">
+                                        <Border Classes="badge" Classes.added="{Binding IsAdded}"
+                                                Classes.modified="{Binding IsModified}" Classes.removed="{Binding IsRemoved}"
+                                                Width="22" Height="22" Padding="0" HorizontalAlignment="Center"
+                                                ToolTip.Tip="{Binding KindText}">
+                                            <TextBlock Text="{Binding Symbol}" Classes.added="{Binding IsAdded}"
+                                                       Classes.modified="{Binding IsModified}"
+                                                       Classes.removed="{Binding IsRemoved}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Path" Width="*" MinWidth="160" SortMemberPath="DisplayPath">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="vm:ChangeRowViewModel">
+                                        <TextBlock Text="{Binding DisplayPath}" ToolTip.Tip="{Binding Path}"
+                                                   VerticalAlignment="Center" Margin="12,0"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Size" Binding="{Binding SizeText}" Width="Auto"
+                                                x:DataType="vm:ChangeRowViewModel"/>
+                            <DataGridTextColumn Header="Last modified" Binding="{Binding ModifiedText}" Width="Auto"
+                                                x:DataType="vm:ChangeRowViewModel"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Panel>
+            </DockPanel>
+        </Border>
     </Grid>
 </UserControl>

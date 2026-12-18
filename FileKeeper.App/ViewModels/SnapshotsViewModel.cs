@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FileKeeper.Core;
@@ -197,10 +196,6 @@ public sealed class SnapshotItemViewModel(SnapshotManifest manifest, SnapshotDif
 
 public sealed class ChangeRowViewModel(FileChange change, string displayPath)
 {
-    private static readonly IBrush AddedBrush = new SolidColorBrush(Color.Parse("#2E9E4F"));
-    private static readonly IBrush ModifiedBrush = new SolidColorBrush(Color.Parse("#C98A12"));
-    private static readonly IBrush RemovedBrush = new SolidColorBrush(Color.Parse("#D64545"));
-
     public string KindText => change.Kind.ToString();
 
     public string Symbol => change.Kind switch
@@ -210,12 +205,9 @@ public sealed class ChangeRowViewModel(FileChange change, string displayPath)
         _ => "−",
     };
 
-    public IBrush KindBrush => change.Kind switch
-    {
-        ChangeKind.Added => AddedBrush,
-        ChangeKind.Modified => ModifiedBrush,
-        _ => RemovedBrush,
-    };
+    public bool IsAdded => change.Kind == ChangeKind.Added;
+    public bool IsModified => change.Kind == ChangeKind.Modified;
+    public bool IsRemoved => !IsAdded && !IsModified;
 
     public string Path => change.Path;
 

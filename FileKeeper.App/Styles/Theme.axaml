@@ -1,0 +1,169 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Text -->
+    <Style Selector="TextBlock.title">
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="TextBlock.section">
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="TextBlock.muted">
+        <Setter Property="Foreground" Value="{DynamicResource FkMutedBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.hint">
+        <Setter Property="Foreground" Value="{DynamicResource FkMutedBrush}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <!-- Surfaces -->
+    <Style Selector="Border.bar">
+        <Setter Property="Background" Value="{DynamicResource FkSurfaceBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource FkLineBrush}"/>
+    </Style>
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{DynamicResource FkSurfaceBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource FkLineBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+    <Style Selector="Border.badge">
+        <Setter Property="Background" Value="{DynamicResource FkHoverBrush}"/>
+        <Setter Property="CornerRadius" Value="5"/>
+        <Setter Property="Padding" Value="6,1"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.badge > TextBlock">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Border.badge.latest">
+        <Setter Property="Background" Value="{DynamicResource SystemAccentColor}"/>
+    </Style>
+
+    <!-- Buttons -->
+    <Style Selector="Button">
+        <Setter Property="Padding" Value="12,6"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.accent">
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button.small">
+        <Setter Property="Padding" Value="10,2"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="Button.subtle">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="ToggleButton.chip">
+        <Setter Property="Padding" Value="12,4"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="ToggleButton.chip /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource FkControlLineBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Foreground" Value="{DynamicResource FkMutedBrush}"/>
+    </Style>
+
+    <!-- Added / modified / removed -->
+    <Style Selector="TextBlock.added">
+        <Setter Property="Foreground" Value="{DynamicResource FkAddedBrush}"/>
+    </Style>
+    <Style Selector="Border.badge.added">
+        <Setter Property="Background" Value="{DynamicResource FkAddedSoftBrush}"/>
+    </Style>
+    <Style Selector="ToggleButton.chip.added:checked /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource FkAddedSoftBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource FkAddedBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource FkAddedBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.modified">
+        <Setter Property="Foreground" Value="{DynamicResource FkModifiedBrush}"/>
+    </Style>
+    <Style Selector="Border.badge.modified">
+        <Setter Property="Background" Value="{DynamicResource FkModifiedSoftBrush}"/>
+    </Style>
+    <Style Selector="ToggleButton.chip.modified:checked /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource FkModifiedSoftBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource FkModifiedBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource FkModifiedBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.removed">
+        <Setter Property="Foreground" Value="{DynamicResource FkRemovedBrush}"/>
+    </Style>
+    <Style Selector="Border.badge.removed">
+        <Setter Property="Background" Value="{DynamicResource FkRemovedSoftBrush}"/>
+    </Style>
+    <Style Selector="ToggleButton.chip.removed:checked /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource FkRemovedSoftBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource FkRemovedBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource FkRemovedBrush}"/>
+    </Style>
+
+    <!-- Icons -->
+    <Style Selector="PathIcon.folder">
+        <Setter Property="Foreground" Value="{DynamicResource FkFolderBrush}"/>
+        <Setter Property="Data" Value="{StaticResource FolderIcon}"/>
+    </Style>
+    <Style Selector="PathIcon.file">
+        <Setter Property="Foreground" Value="{DynamicResource FkMutedBrush}"/>
+        <Setter Property="Data" Value="{StaticResource FileIcon}"/>
+    </Style>
+
+    <!-- Tabs -->
+    <Style Selector="TabItem">
+        <Setter Property="FontWeight" Value="Medium"/>
+    </Style>
+    <Style Selector="TabItem:selected">
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- Lists -->
+    <Style Selector="ListBox">
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="ListBoxItem">
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Margin" Value="0,0,0,2"/>
+    </Style>
+    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource FkHoverBrush}"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource FkSoftBrush}"/>
+    </Style>
+    <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource FkSoftHoverBrush}"/>
+    </Style>
+    <Style Selector="TreeViewItem">
+        <Setter Property="CornerRadius" Value="6"/>
+    </Style>
+
+    <!-- Tables -->
+    <Style Selector="DataGrid">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="RowHeight" Value="36"/>
+    </Style>
+    <Style Selector="DataGridColumnHeader">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="SeparatorBrush" Value="Transparent"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="DataGridRow:pointerover /template/ Rectangle#BackgroundRectangle">
+        <Setter Property="Fill" Value="{DynamicResource FkHoverBrush}"/>
+        <Setter Property="Opacity" Value="1"/>
+    </Style>
+    <Style Selector="DataGridRow:selected /template/ Rectangle#BackgroundRectangle">
+        <Setter Property="Fill" Value="{DynamicResource FkSoftBrush}"/>
+        <Setter Property="Opacity" Value="1"/>
+    </Style>
+</Styles>

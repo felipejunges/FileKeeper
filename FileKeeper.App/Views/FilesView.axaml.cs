@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -14,6 +15,12 @@ public partial class FilesView : UserControl
         InitializeComponent();
         // Select the row under the pointer on right click, so the context menu acts on it.
         EntriesGrid.AddHandler(PointerPressedEvent, OnEntriesPointerPressed, RoutingStrategies.Tunnel);
+        // Keep the current folder (the last breadcrumb) in view when the path does not fit.
+        BreadcrumbScroller.ScrollChanged += (_, e) =>
+        {
+            if (e.ExtentDelta.X != 0 || e.ViewportDelta.X != 0)
+                BreadcrumbScroller.Offset = new Vector(BreadcrumbScroller.Extent.Width, 0);
+        };
     }
 
     private FilesViewModel? ViewModel => DataContext as FilesViewModel;

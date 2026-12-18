@@ -6,12 +6,114 @@
              Name="FileKeeper">
              <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="FkSurfaceBrush" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="FkLineBrush" Color="#DFE4EC"/>
+                    <SolidColorBrush x:Key="FkMutedBrush" Color="#5B677A"/>
+                    <SolidColorBrush x:Key="FkHoverBrush" Color="#EEF2F8"/>
+                    <SolidColorBrush x:Key="FkPressBrush" Color="#E2E8F1"/>
+                    <SolidColorBrush x:Key="FkSoftBrush" Color="#E1ECFC"/>
+                    <SolidColorBrush x:Key="FkSoftHoverBrush" Color="#D5E4FA"/>
+                    <SolidColorBrush x:Key="FkControlBrush" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="FkControlLineBrush" Color="#CBD3DF"/>
+                    <SolidColorBrush x:Key="FkAddedBrush" Color="#1E7F3E"/>
+                    <SolidColorBrush x:Key="FkAddedSoftBrush" Color="#E3F5E8"/>
+                    <SolidColorBrush x:Key="FkModifiedBrush" Color="#8A5B00"/>
+                    <SolidColorBrush x:Key="FkModifiedSoftBrush" Color="#FBF0D9"/>
+                    <SolidColorBrush x:Key="FkRemovedBrush" Color="#BF3434"/>
+                    <SolidColorBrush x:Key="FkRemovedSoftBrush" Color="#FBE6E6"/>
+                    <SolidColorBrush x:Key="FkFolderBrush" Color="#E0A526"/>
+
+                    <!-- Overrides of the Fluent control colours -->
+                    <SolidColorBrush x:Key="ButtonBackground" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#EEF2F8"/>
+                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#E2E8F1"/>
+                    <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="ButtonBorderBrush" Color="#CBD3DF"/>
+                    <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#CBD3DF"/>
+                    <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#CBD3DF"/>
+                    <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#DFE4EC"/>
+                    <SolidColorBrush x:Key="TextControlBackground" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="TextControlBorderBrush" Color="#CBD3DF"/>
+                    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#5B677A"/>
+                    <SolidColorBrush x:Key="TreeViewItemBackgroundPointerOver" Color="#EEF2F8"/>
+                    <SolidColorBrush x:Key="TreeViewItemBackgroundPressed" Color="#E2E8F1"/>
+                    <SolidColorBrush x:Key="TreeViewItemBackgroundSelected" Color="#E1ECFC"/>
+                    <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPointerOver" Color="#D5E4FA"/>
+                    <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPressed" Color="#D5E4FA"/>
+                    <SolidColorBrush x:Key="DataGridColumnHeaderForegroundBrush" Color="#5B677A"/>
+                    <SolidColorBrush x:Key="DataGridGridLinesBrush" Color="#DFE4EC"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="FkSurfaceBrush" Color="#1A2029"/>
+                    <SolidColorBrush x:Key="FkLineBrush" Color="#2C3543"/>
+                    <SolidColorBrush x:Key="FkMutedBrush" Color="#98A4B7"/>
+                    <SolidColorBrush x:Key="FkHoverBrush" Color="#232B37"/>
+                    <SolidColorBrush x:Key="FkPressBrush" Color="#2C3543"/>
+                    <SolidColorBrush x:Key="FkSoftBrush" Color="#213A5E"/>
+                    <SolidColorBrush x:Key="FkSoftHoverBrush" Color="#28456F"/>
+                    <SolidColorBrush x:Key="FkControlBrush" Color="#222A35"/>
+                    <SolidColorBrush x:Key="FkControlLineBrush" Color="#3A4556"/>
+                    <SolidColorBrush x:Key="FkAddedBrush" Color="#6CD08A"/>
+                    <SolidColorBrush x:Key="FkAddedSoftBrush" Color="#1B3526"/>
+                    <SolidColorBrush x:Key="FkModifiedBrush" Color="#E5B454"/>
+                    <SolidColorBrush x:Key="FkModifiedSoftBrush" Color="#3A2F18"/>
+                    <SolidColorBrush x:Key="FkRemovedBrush" Color="#F08A8A"/>
+                    <SolidColorBrush x:Key="FkRemovedSoftBrush" Color="#402224"/>
+                    <SolidColorBrush x:Key="FkFolderBrush" Color="#E5B454"/>
+
+                    <!-- Overrides of the Fluent control colours -->
+                    <SolidColorBrush x:Key="ButtonBackground" Color="#222A35"/>
+                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#232B37"/>
+                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#2C3543"/>
+                    <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#222A35"/>
+                    <SolidColorBrush x:Key="ButtonBorderBrush" Color="#3A4556"/>
+                    <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#3A4556"/>
+                    <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#3A4556"/>
+                    <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#2C3543"/>
+                    <SolidColorBrush x:Key="TextControlBackground" Color="#222A35"/>
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#222A35"/>
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#222A35"/>
+                    <SolidColorBrush x:Key="TextControlBorderBrush" Color="#3A4556"/>
+                    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#98A4B7"/>
+                    <SolidColorBrush x:Key="TreeViewItemBackgroundPointerOver" Color="#232B37"/>
+                    <SolidColorBrush x:Key="TreeViewItemBackgroundPressed" Color="#2C3543"/>
+                    <SolidColorBrush x:Key="TreeViewItemBackgroundSelected" Color="#213A5E"/>
+                    <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPointerOver" Color="#28456F"/>
+                    <SolidColorBrush x:Key="TreeViewItemBackgroundSelectedPressed" Color="#28456F"/>
+                    <SolidColorBrush x:Key="DataGridColumnHeaderForegroundBrush" Color="#98A4B7"/>
+                    <SolidColorBrush x:Key="DataGridGridLinesBrush" Color="#2C3543"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+            <CornerRadius x:Key="OverlayCornerRadius">8</CornerRadius>
+            <x:Double x:Key="TabItemHeaderFontSize">14</x:Double>
+            <x:Double x:Key="TabItemMinHeight">40</x:Double>
+
+            <StreamGeometry x:Key="FolderIcon">M2,5 C2,3.9 2.9,3 4,3 L9,3 L11,5 L20,5 C21.1,5 22,5.9 22,7 L22,18 C22,19.1 21.1,20 20,20 L4,20 C2.9,20 2,19.1 2,18 Z</StreamGeometry>
+            <StreamGeometry x:Key="FileIcon">M6,2 L14,2 L20,8 L20,20 C20,21.1 19.1,22 18,22 L6,22 C4.9,22 4,21.1 4,20 L4,4 C4,2.9 4.9,2 6,2 Z M13,3.5 L13,9 L18.5,9 Z</StreamGeometry>
+            <StreamGeometry x:Key="RefreshIcon">M17.65,6.35 C16.2,4.9 14.21,4 12,4 C7.58,4 4.01,7.58 4.01,12 C4.01,16.42 7.58,20 12,20 C15.73,20 18.84,17.45 19.73,14 L17.65,14 C16.83,16.33 14.61,18 12,18 C8.69,18 6,15.31 6,12 C6,8.69 8.69,6 12,6 C13.66,6 15.14,6.69 16.22,7.78 L13,11 L20,11 L20,4 Z</StreamGeometry>
+        </ResourceDictionary>
+    </Application.Resources>
+
     <Application.DataTemplates>
         <local:ViewLocator/>
     </Application.DataTemplates>
-  
+
     <Application.Styles>
-        <FluentTheme />
+        <FluentTheme>
+            <FluentTheme.Palettes>
+                <ColorPaletteResources x:Key="Light" Accent="#2563C9" RegionColor="#F4F6FA" BaseHigh="#1B2433"/>
+                <ColorPaletteResources x:Key="Dark" Accent="#3474D8" RegionColor="#12161D" BaseHigh="#E6EAF1"/>
+            </FluentTheme.Palettes>
+        </FluentTheme>
         <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+        <StyleInclude Source="/Styles/Theme.axaml"/>
     </Application.Styles>
 </Application>

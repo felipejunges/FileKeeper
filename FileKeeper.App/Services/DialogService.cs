@@ -87,10 +87,11 @@ public sealed class DialogService(Window owner) : IDialogService
 
         dialog.Content = new StackPanel
         {
-            Margin = new Avalonia.Thickness(20),
-            Spacing = 20,
+            Margin = new Avalonia.Thickness(24, 20),
+            Spacing = 14,
             Children =
             {
+                new TextBlock { Text = title, Classes = { "title" }, TextWrapping = Avalonia.Media.TextWrapping.Wrap },
                 new TextBlock { Text = message, TextWrapping = Avalonia.Media.TextWrapping.Wrap },
                 buttons,
             },
